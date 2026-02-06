@@ -1,0 +1,75 @@
+{
+  "summary": {
+    "total_issues": 8,
+    "critical": 1,
+    "high": 1,
+    "medium": 2,
+    "low": 4
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "app/models.py",
+      "line_numbers": [1,2,3],
+      "original": "class Record:\n    def __init__(self, id, data: dict = {}):\n        self.id = id\n        self.data = data",
+      "updated": "from dataclasses import dataclass, field\nfrom typing import Any, Dict\n\n\n@dataclass\nclass Record:\n    id: int\n    data: Dict[str, Any] = field(default_factory=dict)",
+      "fix_explanation": "Removed mutable default argument; use dataclass with default_factory to avoid shared mutable state."
+    },
+    {
+      "id": 2,
+      "file": "app/models.py",
+      "line_numbers": [1],
+      "original": "def __init__(self, id, ...)",
+      "updated": "id: int\n    data: Dict[str, Any] = field(default_factory=dict)",
+      "fix_explanation": "Added explicit type annotations and avoided shadowing of built-in `id` by documenting typed field."
+    },
+    {
+      "id": 3,
+      "file": "app/logger.py",
+      "line_numbers": [4,5],
+      "original": "_logger = None\n... if _logger == None:",
+      "updated": "from typing import Optional\n_logger: Optional[logging.Logger] = None\n... if _logger is None:",
+      "fix_explanation": "Use `is None` for None checks and add type annotation for module-level logger variable."
+    },
+    {
+      "id": 4,
+      "file": "app/logger.py",
+      "line_numbers": [6,7,8],
+      "original": "_logger = logging.getLogger(\"app\")\n        _logger.setLevel(logging.INFO)",
+      "updated": "_logger = logging.getLogger(\"app\")\n        if not _logger.handlers:\n            handler = logging.StreamHandler()\n            formatter = logging.Formatter(\"%(asctime)s %(levelname)s %(message)s\")\n            handler.setFormatter(formatter)\n            _logger.addHandler(handler)\n        _logger.setLevel(logging.INFO)",
+      "fix_explanation": "Ensure logger has a handler configured to avoid 'No handler found' behavior and duplicated logs."
+    },
+    {
+      "id": 5,
+      "file": "app/config.py",
+      "line_numbers": [1,2,4],
+      "original": "DEFAULT_TIMEOUT=30\nENABLE_LOGGING = True\n... return {\"timeout\":DEFAULT_TIMEOUT,\"logging\":ENABLE_LOGGING}",
+      "updated": "DEFAULT_TIMEOUT: int = 30\nENABLE_LOGGING: bool = True\n... return {\"timeout\": DEFAULT_TIMEOUT, \"logging\": ENABLE_LOGGING}",
+      "fix_explanation": "Add spacing, type annotations, and consistent dict formatting for style and readability."
+    },
+    {
+      "id": 6,
+      "file": "app/main.py",
+      "line_numbers": [18],
+      "original": "for r in result: print(r.id, r.data)",
+      "updated": "for r in result:\n        print(r.id, r.data)",
+      "fix_explanation": "Expand single-line loop into multi-line block for readability and to conform to style guides."
+    },
+    {
+      "id": 7,
+      "file": "app/processor.py",
+      "line_numbers": [1,2,3,4,5,6],
+      "original": "def process_records(records:list[Record]):\n    processed = []\n    for r in records:\n        processed.append(\n            Record(r.id, {\"value\": normalize(r.data.get(\"value\",\"\"))})\n        )\n    return processed",
+      "updated": "def process_records(records: list[Record]) -> list[Record]:\n    \"\"\"Process a list of `Record` objects and normalize their `value` field.\"\"\"\n    return [\n        Record(r.id, {\"value\": normalize(r.data.get(\"value\", \"\"))}) for r in records\n    ]",
+      "fix_explanation": "Add return type and simplify using list comprehension for clarity and conciseness."
+    },
+    {
+      "id": 8,
+      "file": "app/utils.py",
+      "line_numbers": [1],
+      "original": "def normalize(text:str)->str:\n    return text.strip().lower()",
+      "updated": "from typing import Optional\n\ndef normalize(text: Optional[str]) -> str:\n    if text is None:\n        return \"\"\n    return text.strip().lower()",
+      "fix_explanation": "Handle None input and add explicit typing for Optional[str]."
+    }
+  ]
+}
