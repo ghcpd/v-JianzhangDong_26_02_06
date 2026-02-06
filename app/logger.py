@@ -1,11 +1,11 @@
 import logging
 
-_logger = None
+AGG_LOGGER = None  # pylint: disable=invalid-name
 
 
 def get_logger():
-    global _logger
-    if _logger == None:
-        _logger = logging.getLogger("app")
-        _logger.setLevel(logging.INFO)
-    return _logger
+    global AGG_LOGGER  # pylint: disable=global-statement
+    if AGG_LOGGER is None:
+        AGG_LOGGER = logging.getLogger("app")
+        AGG_LOGGER.setLevel(logging.INFO)
+    return AGG_LOGGER

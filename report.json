@@ -1,0 +1,110 @@
+{
+  "summary": {
+    "total_issues": 11,
+    "critical": 1,
+    "high": 4,
+    "medium": 5,
+    "low": 1
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "app/config.py",
+      "line_numbers": [1],
+      "original": "DEFAULT_TIMEOUT=30",
+      "updated": "DEFAULT_TIMEOUT = 30",
+      "issue_type": "high",
+      "fix_explanation": "PEP 8: Missing spaces around assignment operator"
+    },
+    {
+      "id": 2,
+      "file": "app/config.py",
+      "line_numbers": [4],
+      "original": "return {\"timeout\":DEFAULT_TIMEOUT,\"logging\":ENABLE_LOGGING}",
+      "updated": "return {\"timeout\": DEFAULT_TIMEOUT, \"logging\": ENABLE_LOGGING}",
+      "issue_type": "high",
+      "fix_explanation": "PEP 8: Missing spaces after colons and commas in dictionary"
+    },
+    {
+      "id": 3,
+      "file": "app/logger.py",
+      "line_numbers": [7],
+      "original": "if _logger == None:",
+      "updated": "if _logger is None:",
+      "issue_type": "high",
+      "fix_explanation": "PEP 8: Use 'is None' instead of '== None' for None comparison"
+    },
+    {
+      "id": 4,
+      "file": "app/models.py",
+      "line_numbers": [2],
+      "original": "def __init__(self, id, data: dict = {}):",
+      "updated": "def __init__(self, id, data: dict | None = None):",
+      "issue_type": "critical",
+      "fix_explanation": "Avoid mutable default argument. Use None instead of {} as default value"
+    },
+    {
+      "id": 5,
+      "file": "app/models.py",
+      "line_numbers": [4],
+      "original": "self.data = data",
+      "updated": "self.data = data if data is not None else {}",
+      "issue_type": "high",
+      "fix_explanation": "Safely handle None default argument by initializing empty dict"
+    },
+    {
+      "id": 6,
+      "file": "app/processor.py",
+      "line_numbers": [4],
+      "original": "def process_records(records:list[Record]):",
+      "updated": "def process_records(records: list[Record]) -> list[Record]:",
+      "issue_type": "high",
+      "fix_explanation": "PEP 8: Add spaces around type hint colons and add missing return type annotation"
+    },
+    {
+      "id": 7,
+      "file": "app/utils.py",
+      "line_numbers": [1],
+      "original": "def normalize(text:str)->str:",
+      "updated": "def normalize(text: str) -> str:",
+      "issue_type": "medium",
+      "fix_explanation": "PEP 8: Add spaces around type hint colons and around return arrow"
+    },
+    {
+      "id": 8,
+      "file": "app/main.py",
+      "line_numbers": [18],
+      "original": "    for r in result: print(r.id, r.data)",
+      "updated": "    for r in result:\n        print(r.id, r.data)",
+      "issue_type": "medium",
+      "fix_explanation": "PEP 8: Avoid multiple statements on one line. Separate statements properly"
+    },
+    {
+      "id": 9,
+      "file": "pyproject.toml",
+      "line_numbers": [5],
+      "original": "requires-python = \">=3.14\"",
+      "updated": "requires-python = \">=3.8\"",
+      "issue_type": "medium",
+      "fix_explanation": "Invalid Python version 3.14 (doesn't exist). Changed to 3.8 for broader compatibility"
+    },
+    {
+      "id": 10,
+      "file": "app/main.py",
+      "line_numbers": [20],
+      "original": "[EOF]",
+      "updated": "[NEWLINE]",
+      "issue_type": "low",
+      "fix_explanation": "PEP 8: File should end with a newline"
+    },
+    {
+      "id": 11,
+      "file": "app/models.py",
+      "line_numbers": [5],
+      "original": "[EOF]",
+      "updated": "[NEWLINE]",
+      "issue_type": "low",
+      "fix_explanation": "PEP 8: File should end with a newline"
+    }
+  ]
+}

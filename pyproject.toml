@@ -2,7 +2,7 @@
 name = "style-lint-challenge"
 version = "0.1.0"
 description = "A small data processing tool for code style linting assessment"
-requires-python = ">=3.14"
+requires-python = ">=3.8"
 
 [tool.setuptools.packages.find]
 where = ["app"]
