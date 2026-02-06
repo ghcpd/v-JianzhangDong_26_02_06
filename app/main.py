@@ -16,4 +16,5 @@ def main():
 
     result = process_records(records)
 
-    for r in result: print(r.id, r.data)
+    for r in result:
+        print(r.id, r.data)
