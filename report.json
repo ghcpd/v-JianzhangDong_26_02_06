@@ -1,0 +1,99 @@
+{
+  "summary": {
+    "total_issues": 11,
+    "critical": 0,
+    "high": 5,
+    "medium": 6,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "config.py",
+      "line_numbers": [1, 2],
+      "original": "DEFAULT_TIMEOUT=30",
+      "updated": "DEFAULT_TIMEOUT = 30",
+      "fix_explanation": "Missing spaces around assignment operator"
+    },
+    {
+      "id": 2,
+      "file": "config.py",
+      "line_numbers": [1, 2],
+      "original": "ENABLE_LOGGING = True",
+      "updated": "ENABLE_LOGGING = True",
+      "fix_explanation": "Missing spaces around assignment operator"
+    },
+    {
+      "id": 3,
+      "file": "config.py",
+      "line_numbers": [5],
+      "original": "def load_config():",
+      "updated": "def load_config():",
+      "fix_explanation": "No blank line before function definition"
+    },
+    {
+      "id": 4,
+      "file": "logger.py",
+      "line_numbers": [10],
+      "original": "if _logger == None:",
+      "updated": "if _logger is None:",
+      "fix_explanation": "Use 'is None' instead of '== None' for None comparison"
+    },
+    {
+      "id": 5,
+      "file": "logger.py",
+      "line_numbers": [6],
+      "original": "def get_logger():",
+      "updated": "def get_logger():",
+      "fix_explanation": "No blank line before function definition"
+    },
+    {
+      "id": 6,
+      "file": "main.py",
+      "line_numbers": [9],
+      "original": "for r in result: print(r.id, r.data)",
+      "updated": "for r in result:\n        print(f\"{r.id} {r.data}\")",
+      "fix_explanation": "Print statement should be on separate line with proper formatting"
+    },
+    {
+      "id": 7,
+      "file": "main.py",
+      "line_numbers": [7],
+      "original": "def main():",
+      "updated": "def main():",
+      "fix_explanation": "No blank line before function definition"
+    },
+    {
+      "id": 8,
+      "file": "processor.py",
+      "line_numbers": [7],
+      "original": "def process_records(records:list[Record]):",
+      "updated": "def process_records(records: list[Record]):",
+      "fix_explanation": "Missing space after colon in type annotation"
+    },
+    {
+      "id": 9,
+      "file": "processor.py",
+      "line_numbers": [6],
+      "original": "def process_records(records:list[Record]):",
+      "updated": "def process_records(records: list[Record]):",
+      "fix_explanation": "No blank line before function definition"
+    },
+    {
+      "id": 10,
+      "file": "utils.py",
+      "line_numbers": [1],
+      "original": "def normalize(text:str)->str:",
+      "updated": "def normalize(text: str) -> str:",
+      "fix_explanation": "Missing spaces in type annotations around colons"
+    },
+    {
+      "id": 11,
+      "file": "models.py",
+      "line_numbers": [1],
+      "original": "class Record:",
+      "updated": "class Record:",
+      "fix_explanation": "No blank line before class definition"
+    }
+  ]
+}

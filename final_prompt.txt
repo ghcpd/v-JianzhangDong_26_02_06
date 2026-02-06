@@ -1,0 +1,196 @@
+**Role & Objective**
+
+You are an experienced software engineer with expertise in code quality and best practices. Your task is to perform a comprehensive code style and linting audit of a Python codebase, fix all identified issues, create cross-platform testing infrastructure, and execute verification tests to confirm all issues have been resolved.
+
+**Step-by-Step Instructions**
+
+1. **Analyze Codebase for Code Style and Linting Issues**
+   - Scan all Python files in the workspace
+   - Identify all code style and linting violations including but not limited to:
+     - PEP 8 style violations
+     - Missing/incorrect whitespace
+     - Improper comparison operators (e.g., `== None` vs `is None`)
+     - Type annotation formatting issues
+     - Import ordering and organization
+     - Missing blank lines between functions/classes
+     - Any other linting issues detectable by standard tools (flake8, pylint, mypy, etc.)
+   - Categorize each issue by severity: critical, high, medium, or low
+
+2. **Generate Issue Report**
+   - Create a structured JSON file named `report.json` with the following exact format:
+   ```json
+   {
+     "summary": {
+       "total_issues": <integer>,
+       "critical": <integer>,
+       "high": <integer>,
+       "medium": <integer>,
+       "low": <integer>
+     },
+     "details": [
+       {
+         "id": <integer>,
+         "file": "<relative_file_path>",
+         "line_numbers": [<list of integers>],
+         "original": "<original_code_string>",
+         "updated": "<corrected_code_string>",
+         "fix_explanation": "<explanation_of_what_was_fixed>"
+       }
+     ]
+   }
+   ```
+   - Ensure each issue in the details array has a unique sequential ID starting from 1
+   - Include complete context in "original" and "updated" fields
+
+3. **Fix All Code Style and Linting Issues**
+   - Apply all fixes identified in the report to the actual source files
+   - Ensure compliance with PEP 8 and Python best practices
+   - Apply standard formatting tools (black, isort) if needed
+   - Verify all type annotations are properly formatted
+   - Ensure all comparison operations use appropriate operators
+
+4. **Generate Cross-Platform Environment Replication Scripts**
+   Create the following files:
+   
+   a. **requirements.txt**
+      - Include all necessary Python dependencies for linting and testing
+      - Must include: flake8, mypy, black, isort, pytest
+      - Include any other dependencies required by the project
+   
+   b. **Dockerfile**
+      - Base image: python:3.x (use appropriate version)
+      - Copy project files into container
+      - Install dependencies from requirements.txt
+      - Set up working directory
+      - Default command to run tests
+   
+   c. **setup.sh** (for Linux/macOS)
+      - Check for Python installation
+      - Create virtual environment if needed
+      - Install dependencies from requirements.txt
+      - Make scripts executable
+      - Include error handling and status messages
+   
+   d. **run_test.sh** (for Linux/macOS)
+      - Run flake8 for style checking
+      - Run mypy for type checking
+      - Run black for code formatting verification
+      - Run isort for import ordering verification
+      - Run pytest for any existing tests (handle exit code 5 for no tests found as success)
+      - Exit with status code 0 if all checks pass, non-zero otherwise
+      - Include clear output messages for each step
+   
+   e. **run_test.bat** (for Windows)
+      - Equivalent functionality to run_test.sh
+      - Use Windows batch script syntax
+      - Run the same checks: flake8, mypy, black, isort, pytest
+      - Handle pytest exit code 5 (no tests collected) as success
+      - Exit with appropriate status codes
+      - Include clear output messages
+
+5. **Implement Automatic Test Execution Script**
+   Create **auto_test.py** with the following requirements:
+   - Detect current operating system (Windows, Linux, or Docker environment)
+   - Automatically select and execute the appropriate test script:
+     - Windows: run_test.bat
+     - Linux/macOS: run_test.sh
+   - Create logs directory if it doesn't exist
+   - Capture all test output and save to `logs/test_run.log`
+   - Log format must include:
+     - Timestamp at the beginning (ISO 8601 format recommended)
+     - All output from the test execution
+     - Final status line: exactly "TEST PASSED" or "TEST FAILED"
+   - Determine pass/fail based on actual exit codes from test scripts
+   - Return appropriate exit code (0 for success, non-zero for failure)
+
+6. **Generate Comprehensive Documentation**
+   Create **README.md** with the following sections:
+   
+   a. **Project Overview**
+      - Brief description of the code quality verification system
+      - List of all generated files and their purposes
+   
+   b. **Generated Files Description**
+      - report.json: Purpose and structure
+      - requirements.txt: Dependencies list
+      - Dockerfile: Container setup
+      - setup.sh: Linux/macOS environment setup
+      - run_test.sh: Linux/macOS test execution
+      - run_test.bat: Windows test execution
+      - auto_test.py: Cross-platform automatic testing
+   
+   c. **Environment Setup Instructions**
+      - Prerequisites (Python version, pip, etc.)
+      - Linux/macOS setup steps (using setup.sh)
+      - Windows setup steps
+      - Docker setup steps
+   
+   d. **Manual Test Execution**
+      - How to run run_test.sh on Linux/macOS
+      - How to run run_test.bat on Windows
+      - Expected output and interpretation
+   
+   e. **Automatic Test Execution**
+      - How to use auto_test.py
+      - Environment detection explanation
+      - Log file location and format
+   
+   f. **Test Results Interpretation**
+      - How to read logs/test_run.log
+      - Meaning of "TEST PASSED" and "TEST FAILED"
+      - Troubleshooting common issues
+
+7. **Execute Verification Tests**
+   - Run the auto_test.py script to verify all code style and linting issues have been resolved
+   - Ensure all linting tools pass (flake8, mypy, black, isort)
+   - Confirm logs are properly generated in logs/test_run.log
+   - Verify the final status line shows "TEST PASSED"
+   - If tests fail, diagnose issues, apply fixes, and re-run until all tests pass
+
+**Output Specification**
+
+Generate the following files in the current working directory:
+
+1. `report.json` - Structured JSON report of all issues found and fixed
+2. `requirements.txt` - Python dependencies for testing and linting
+3. `Dockerfile` - Container setup for isolated testing
+4. `setup.sh` - Linux/macOS environment setup script (executable)
+5. `run_test.sh` - Linux/macOS test execution script (executable)
+6. `run_test.bat` - Windows test execution script
+7. `auto_test.py` - Cross-platform automatic test runner
+8. `README.md` - Comprehensive documentation
+9. `logs/test_run.log` - Test execution log with timestamp and final status
+
+**Constraints & Preferences**
+
+- All Python code must comply with PEP 8 style guidelines
+- Use standard linting tools: flake8, mypy, black, isort
+- Scripts must be cross-platform compatible
+- Error handling must be robust with clear error messages
+- All scripts must exit with appropriate status codes
+- Log files must include timestamps for traceability
+- Documentation must be clear and suitable for users with varying technical expertise
+- File paths should use forward slashes or be platform-agnostic where possible
+- The test scripts must treat "no tests collected" (pytest exit code 5) as success, not failure
+- All fixes must preserve the original functionality of the code
+
+**Quality Gates**
+
+Before completion, verify:
+1. ✓ All code style and linting issues identified in report.json have been fixed in source files
+2. ✓ report.json is valid JSON with correct structure and all required fields
+3. ✓ All environment scripts (setup.sh, run_test.sh, run_test.bat) are syntactically correct
+4. ✓ auto_test.py successfully detects the current environment
+5. ✓ auto_test.py executes without errors and generates logs/test_run.log
+6. ✓ logs/test_run.log contains a timestamp and ends with "TEST PASSED"
+7. ✓ All linting tools (flake8, mypy, black, isort) pass without errors
+8. ✓ README.md is complete with all required sections and instructions
+9. ✓ Shell scripts have proper execute permissions on Unix-like systems
+
+**Final Verification Requirement**
+
+After creating all files and fixing all issues, execute `auto_test.py` and confirm that:
+- The script runs to completion without errors
+- All linting checks pass successfully
+- The log file shows "TEST PASSED" as the final status line
+- No code style or linting issues remain in the codebase
