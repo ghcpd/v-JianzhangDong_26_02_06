@@ -2,10 +2,10 @@ from app.models import Record
 from app.utils import normalize
 
 
-def process_records(records:list[Record]):
-    processed = []
+def process_records(records: list[Record]) -> list[Record]:
+    """Process a list of `Record` objects and normalize their `value` field."""
+    processed: list[Record] = []
     for r in records:
-        processed.append(
-            Record(r.id, {"value": normalize(r.data.get("value",""))})
-        )
+        value = normalize(r.data.get("value", ""))
+        processed.append(Record(r.id, {"value": value}))
     return processed

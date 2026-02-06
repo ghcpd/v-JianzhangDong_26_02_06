@@ -1,4 +1,8 @@
+from dataclasses import dataclass, field
+from typing import Any, Dict
+
+
+@dataclass
 class Record:
-    def __init__(self, id, data: dict = {}):
-        self.id = id
-        self.data = data
+    id: int
+    data: Dict[str, Any] = field(default_factory=dict)
