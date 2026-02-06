@@ -1,0 +1,75 @@
+{
+  "summary": {
+    "total_issues": 8,
+    "critical": 0,
+    "high": 2,
+    "medium": 1,
+    "low": 5
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "app/config.py",
+      "line_numbers": [1],
+      "original": "DEFAULT_TIMEOUT=30",
+      "updated": "DEFAULT_TIMEOUT = 30",
+      "fix_explanation": "Add spaces around the assignment operator for better readability."
+    },
+    {
+      "id": 2,
+      "file": "app/config.py",
+      "line_numbers": [6],
+      "original": "def load_config():",
+      "updated": "def load_config() :",
+      "fix_explanation": "Add space before the colon in function definition."
+    },
+    {
+      "id": 3,
+      "file": "app/config.py",
+      "line_numbers": [6],
+      "original": "    return {\"timeout\":DEFAULT_TIMEOUT,\"logging\":ENABLE_LOGGING}",
+      "updated": "    return {\"timeout\": DEFAULT_TIMEOUT, \"logging\": ENABLE_LOGGING}",
+      "fix_explanation": "Add spaces after colons and commas in dictionary for consistency."
+    },
+    {
+      "id": 4,
+      "file": "app/logger.py",
+      "line_numbers": [8],
+      "original": "    if _logger == None:",
+      "updated": "    if _logger is None:",
+      "fix_explanation": "Use 'is None' instead of '== None' for proper None comparison."
+    },
+    {
+      "id": 5,
+      "file": "app/main.py",
+      "line_numbers": [19],
+      "original": "    for r in result: print(r.id, r.data)",
+      "updated": "    for r in result:\n        print(r.id, r.data)",
+      "fix_explanation": "Separate the for loop and print statement onto different lines."
+    },
+    {
+      "id": 6,
+      "file": "app/processor.py",
+      "line_numbers": [5],
+      "original": "def process_records(records:list[Record]):",
+      "updated": "def process_records(records: list[Record]):",
+      "fix_explanation": "Add space after colon in type hint."
+    },
+    {
+      "id": 7,
+      "file": "app/processor.py",
+      "line_numbers": [9],
+      "original": "            Record(r.id, {\"value\": normalize(r.data.get(\"value\",\"\"))})",
+      "updated": "            Record(r.id, {\"value\": normalize(r.data.get(\"value\", \"\"))})",
+      "fix_explanation": "Add space after comma in function call."
+    },
+    {
+      "id": 8,
+      "file": "app/utils.py",
+      "line_numbers": [1],
+      "original": "def normalize(text:str)->str:",
+      "updated": "def normalize(text: str) -> str:",
+      "fix_explanation": "Add spaces after colon and around arrow in function signature."
+    }
+  ]
+}
