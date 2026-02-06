@@ -5,15 +5,14 @@ from app.models import Record
 
 
 def main():
+    """Main application entry point."""
     logger = get_logger()
     config = load_config()
     logger.info("Config loaded: %s", config)
 
-    records = [
-        Record(1, {"value": " Hello "}),
-        Record(2, {"value": "World"})
-    ]
+    records = [Record(1, {"value": " Hello "}), Record(2, {"value": "World"})]
 
     result = process_records(records)
 
-    for r in result: print(r.id, r.data)
+    for r in result:
+        print(r.record_id, r.data)

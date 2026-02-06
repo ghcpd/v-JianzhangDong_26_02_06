@@ -1,0 +1,201 @@
+**Role & Objective**
+
+You are an experienced software engineer with expertise in code quality and linting best practices. Your task is to comprehensively identify, document, fix, and verify all code style and linting issues in the Python project files within the workspace. You must establish a complete testing infrastructure and validate that all issues have been fully resolved in a single execution.
+
+**Inputs & Context**
+
+- Target workspace: Current working directory containing Python source files
+- Primary code directories: `app/` and `scripts/`
+- Expected Python files: All `.py` files in the workspace
+- Linting tools: pylint, flake8, black (to be installed as part of the process)
+
+**Step-by-Step Instructions**
+
+1. **Analyze All Python Files for Code Style & Linting Issues**
+   - Scan all Python files in the workspace (particularly in `app/` and `scripts/` directories)
+   - Identify issues including but not limited to:
+     - PEP 8 violations (spacing, line length, naming conventions)
+     - Mutable default arguments
+     - Improper None comparisons (using `==` instead of `is`)
+     - Missing or incorrect type annotations
+     - Improper statement separation
+     - Trailing whitespace and missing newlines
+     - Built-in name shadowing
+     - Import ordering and formatting issues
+   - Categorize each issue by severity: critical, high, medium, or low
+
+2. **Generate Structured Issue Report (report.json)**
+   - Create `report.json` with the exact following structure:
+     ```json
+     {
+       "summary": {
+         "total_issues": <integer>,
+         "critical": <integer>,
+         "high": <integer>,
+         "medium": <integer>,
+         "low": <integer>
+       },
+       "details": [
+         {
+           "id": <integer>,
+           "file": "<relative_file_path>",
+           "line_numbers": [<list of integers>],
+           "original": "<original_code_string>",
+           "updated": "<fixed_code_string>",
+           "fix_explanation": "<explanation_string>"
+         }
+       ]
+     }
+     ```
+   - Include all identified issues with complete details
+   - Ensure proper JSON formatting and escaping
+
+3. **Fix All Identified Code Style & Linting Issues**
+   - Apply all fixes documented in report.json
+   - Ensure fixes include:
+     - Proper spacing around operators and in function definitions
+     - Correct None comparison using `is` and `is not`
+     - Elimination of mutable default arguments
+     - Proper type hint formatting with correct spacing
+     - Appropriate statement separation (no semicolons, proper line breaks)
+     - Correct naming conventions (no built-in shadowing, proper constant naming)
+     - Addition of missing docstrings where critical
+     - Proper import ordering and formatting
+   - Preserve functional correctness while improving code style
+
+4. **Generate Environment Replication Scripts**
+   
+   Create the following files:
+   
+   **requirements.txt**:
+   - Include: pylint, flake8, black, pytest
+   - Add any other dependencies found in the project
+   
+   **Dockerfile**:
+   - Base image: python:3.8-slim or appropriate version
+   - Copy project files
+   - Install dependencies from requirements.txt
+   - Set working directory
+   - Include command to run tests
+   
+   **setup.sh** (for Linux/macOS):
+   - Check for Python installation
+   - Create virtual environment if needed
+   - Install dependencies from requirements.txt
+   - Make executable with proper shebang (#!/bin/bash)
+
+5. **Create Platform-Specific Test Scripts**
+   
+   **run_test.sh** (Linux/macOS):
+   - Run pylint on app/ and scripts/ directories with --fail-under=9.0
+   - Run flake8 with appropriate max-line-length and necessary ignores
+   - Run black in check mode
+   - Perform import validation tests
+   - Return exit code 0 only if all tests pass
+   - Include proper shebang and make executable
+   
+   **run_test.bat** (Windows):
+   - Equivalent functionality to run_test.sh
+   - Use Windows batch script syntax
+   - Run same linting tools with same parameters
+   - Return appropriate exit codes (0 for success, 1 for failure)
+
+6. **Implement Automatic Test Execution Script (auto_test.py)**
+   
+   Create `auto_test.py` with the following requirements:
+   - Detect current environment (Windows vs Linux/macOS vs Docker)
+   - Automatically run the appropriate test script:
+     - Windows: execute run_test.bat
+     - Linux/macOS: execute run_test.sh
+     - Docker: detect and use appropriate script
+   - Create `logs/` directory if it doesn't exist
+   - Write all test output to `logs/test_run.log`
+   - Include ISO 8601 timestamp at the start of each test run
+   - Capture both stdout and stderr from test execution
+   - Determine success/failure based on test script exit codes
+   - Write final status line to log: "TEST PASSED" or "TEST FAILED"
+   - Return proper exit codes (0 for pass, non-zero for fail)
+   - Handle errors gracefully with informative messages
+
+7. **Generate Comprehensive Documentation (README.md)**
+   
+   Create `README.md` containing:
+   - **Overview Section**: Brief project description and purpose
+   - **Generated Files Table**: List all generated files with their purposes
+     - report.json: Issue documentation
+     - requirements.txt: Python dependencies
+     - Dockerfile: Container configuration
+     - setup.sh: Unix environment setup
+     - run_test.sh: Unix test runner
+     - run_test.bat: Windows test runner
+     - auto_test.py: Cross-platform test automation
+   - **Environment Setup Instructions**:
+     - For Linux/macOS: Using setup.sh
+     - For Windows: Manual pip install
+     - For Docker: Build and run instructions
+   - **Testing Instructions**:
+     - Manual execution: How to run run_test.sh or run_test.bat
+     - Automatic execution: How to run auto_test.py
+   - **Log Interpretation Guide**:
+     - Location of logs/test_run.log
+     - How to read timestamps
+     - Meaning of "TEST PASSED" vs "TEST FAILED"
+     - How to interpret individual tool outputs (pylint score, flake8 errors, black formatting)
+   - **Troubleshooting Section**: Common issues and solutions
+   - **Project Structure**: Directory tree visualization
+
+8. **Execute Tests and Verify All Issues Are Resolved**
+   - Run `auto_test.py` to execute the complete test suite
+   - Verify that `logs/test_run.log` is created with proper content
+   - Ensure the final status line shows "TEST PASSED"
+   - Confirm all linting tools report no errors:
+     - pylint achieves score ≥ 9.0/10
+     - flake8 reports no violations
+     - black reports all files properly formatted
+   - If any tests fail, iterate on fixes until all tests pass
+   - Only complete the task when `auto_test.py` execution succeeds with "TEST PASSED" status
+
+**Output Specification**
+
+Generate and populate the following files in the workspace:
+
+1. **report.json** - Structured JSON documenting all code issues with exact schema as specified
+2. **Modified Python files** - All original files with linting issues fixed in place
+3. **requirements.txt** - Python package dependencies for linting tools
+4. **Dockerfile** - Complete Docker container configuration
+5. **setup.sh** - Bash script for Linux/macOS environment setup (executable)
+6. **run_test.sh** - Bash script for running all quality checks on Linux/macOS (executable)
+7. **run_test.bat** - Windows batch script for running all quality checks
+8. **auto_test.py** - Python script for automatic environment detection and test execution
+9. **README.md** - Complete markdown documentation
+10. **logs/test_run.log** - Test execution log with timestamp and final status
+
+**Constraints & Preferences**
+
+- **Linting Tools**: Must use pylint (score threshold 9.0), flake8 (max line length 100), and black for code formatting
+- **Python Version**: Support Python 3.8+
+- **Cross-Platform Support**: All scripts must work on Windows, Linux, and macOS
+- **Exit Codes**: Use standard exit codes (0=success, non-zero=failure) consistently
+- **File Encoding**: Use UTF-8 encoding for all generated files
+- **Logging Format**: Include ISO 8601 timestamps in logs (YYYY-MM-DDTHH:MM:SS)
+- **No External Dependencies**: Minimize dependencies beyond standard linting tools
+- **Preserve Functionality**: Code fixes must not alter program behavior, only style
+- **Idiomatic Python**: All fixes should result in Pythonic, readable code
+- **Documentation Quality**: README must be clear, complete, and suitable for new users
+
+**Quality Gates**
+
+Before considering the task complete, verify:
+
+1. ✓ report.json exists with valid JSON structure containing all issues
+2. ✓ All Python files pass pylint with score ≥ 9.0/10
+3. ✓ All Python files pass flake8 with no errors
+4. ✓ All Python files pass black formatting check
+5. ✓ All environment scripts (requirements.txt, Dockerfile, setup.sh) exist and are valid
+6. ✓ Both test scripts (run_test.sh, run_test.bat) exist and are executable
+7. ✓ auto_test.py exists and successfully detects environment
+8. ✓ README.md exists with all required sections
+9. ✓ logs/ directory exists
+10. ✓ **auto_test.py executes successfully and logs/test_run.log contains "TEST PASSED"**
+
+The task is complete only when auto_test.py successfully runs and confirms all linting issues have been resolved with a "TEST PASSED" status in the log file.
